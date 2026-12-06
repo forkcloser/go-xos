@@ -79,8 +79,8 @@ func prefixAndSuffix(pattern string) (prefix, suffix string, err error) {
 		}
 	}
 
-	if pos := strings.LastIndexByte(pattern, '*'); pos != -1 {
-		prefix, suffix = pattern[:pos], pattern[pos+1:]
+	if before, after, ok := strings.CutLast(pattern, "*"); ok {
+		prefix, suffix = before, after
 	} else {
 		prefix = pattern
 	}
